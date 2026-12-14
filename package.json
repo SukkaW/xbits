@@ -10,27 +10,23 @@
   "bugs": {
     "url": "https://github.com/SukkaW/xbits/issues"
   },
-  "main": "./dist/cjs/index.js",
-  "module": "./dist/es/index.mjs",
-  "types": "./dist/cjs/index.d.ts",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
   "files": [
     "dist"
   ],
   "exports": {
     ".": {
-      "import": {
-        "types": "./dist/es/index.d.mts",
-        "default": "./dist/es/index.mjs"
-      },
-      "require": {
-        "types": "./dist/cjs/index.d.ts",
-        "default": "./dist/cjs/index.js"
-      }
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs",
+      "default": "./dist/index.cjs"
     }
   },
   "scripts": {
     "lint": "eslint --format=sukka .",
-    "build": "bunchee -m",
+    "build": "bunchee --minify --no-sourcemap",
     "test": "nyc mocha --require @swc-node/register test/**/*.ts",
     "prerelease": "pnpm run lint && pnpm run build && pnpm run test",
     "release": "bumpp -r --all --commit \"release: %s\" --tag \"%s\""
@@ -40,17 +36,17 @@
   "license": "MIT",
   "devDependencies": {
     "@swc-node/register": "^1.12.1",
-    "@swc/core": "^1.16.22",
+    "@swc/core": "^1.16.30",
     "@types/mocha": "^10.0.10",
     "bumpp": "^10.4.1",
     "bunchee": "^6.12.2",
     "earl": "^2.0.0",
-    "eslint": "^10.15.0",
-    "eslint-config-sukka": "^9.2.1",
-    "eslint-formatter-sukka": "^9.2.1",
+    "eslint": "^10.17.0",
+    "eslint-config-sukka": "^9.3.2",
+    "eslint-formatter-sukka": "^9.3.2",
     "mocha": "^12.0.3",
     "nyc": "^18.0.0",
     "typescript": "^6.0.3"
   },
-  "packageManager": "pnpm@11.28.12"
+  "packageManager": "pnpm@11.29.1"
 }
